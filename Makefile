@@ -2,7 +2,7 @@
 
 # Stacks in start order; a stack is skipped if its compose.yaml is missing
 # (e.g. blog/ is a separate repo, cloned optionally).
-STACKS := $(foreach s,traefik blog,$(if $(wildcard $(s)/compose.yaml),$(s)))
+STACKS := $(foreach s,traefik blog vaultwarden,$(if $(wildcard $(s)/compose.yaml),$(s)))
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk -F':.*?## ' '{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
