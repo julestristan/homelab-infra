@@ -9,6 +9,10 @@
 !/traefik/dynamic.yml
 !/traefik/.env.example
 
+!/vaultwarden/
+!/vaultwarden/compose.yaml
+!/vaultwarden/.env.example
+
 !/site/
 !/site/README.md
 
