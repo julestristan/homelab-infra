@@ -1,0 +1,25 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    container_name: vaultwarden
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      DOMAIN: ${VW_DOMAIN:?set VW_DOMAIN in .env}
+      SIGNUPS_ALLOWED: ${VW_SIGNUPS_ALLOWED:-false}
+      INVITATIONS_ALLOWED: "false"
+      ROCKET_PORT: "8080"
+      # Client IP as forwarded by `tailscale serve`
+      IP_HEADER: X-Forwarded-For
+      # ADMIN_TOKEN is left unset on purpose: /admin stays disabled
+    ports:
+      # Local-only, published to the tailnet by `tailscale serve`.
+      # Not on the "web" network: must never be reachable through Traefik.
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./vw-data:/data
+    mem_limit: 256m
